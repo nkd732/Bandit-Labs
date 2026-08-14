@@ -9,7 +9,7 @@ ssh bandit0@ bandit.labs.overthewire.org -p 2220
 enter password
 >> should see bandit0@... (implies that you logged in to the remote server)
 
-Level 1 : 
+Level 0->1 : 
 cd ~
 ls 
 >> should see readme file
@@ -19,32 +19,49 @@ exit the current remote server with ctrl + d or exit
 rerun the ssh command with bandit 1 as username and use the newly found password
 >> should do this at the end of every lvl with respective username
 
-Level 2 :
+Level 1->2 :
 cat ./- or cat -- -
 
-Level 3 :
+Level 2->3 :
 cat ./'--spaces in this filename--'
 
-Level 4 : 
+Level 3->4 : 
 ls 
 cd inhere
 ls -a
 cat ./'... Hiding-From-You'
  
-Level 5 : 
+Level 4->5 : 
 cd inhere
 file ./*
 
-Level 6 : 
+Level 5->6 : 
 cd inhere
 find . -size 1033c -type f ! -executable
-or
+ or
 find . -size 1033c -type f ! -perm -111
 cat ./maybehere07/.file2
 
-Level 7 : 
+Level 6->7 : 
 find / -size 33c -user bandit7 -group bandit6 2>/dev/null
 cat var/lib/dpkg/info/bandit7.password
 
-Level 8 : 
+Level 7->8 : 
+ls 
+>> should see data.txt
+grep -C 1 "millionth" data.txt
 
+Level 8->9 :
+sort data.txt | uniq -u
+
+Level 9->10 :
+strings data.txt | grep "==*"
+ or 
+strings data.txt | grep "=\+" 
+ or 
+strings data.txt | grep -E "=+"
+
+Level 10->11 :
+cat data.txt | base64 -d
+ or 
+base64 -d data.txt
